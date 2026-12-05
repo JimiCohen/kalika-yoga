@@ -132,7 +132,6 @@ section { position: relative; }
 .steps h3 { color: var(--gold); margin-bottom: .3rem; }
 
 /* About */
-.about .media { border-radius: 24px 24px 300px 300px; }
 .caption { font: italic 1rem/1.5 var(--serif); opacity: .75; margin-top: 1rem; }
 .mantra-line { font: italic 500 clamp(1.6rem, 3vw, 2.2rem) var(--serif); color: var(--plum); margin: 1.4rem 0; }
 
@@ -192,9 +191,9 @@ section { position: relative; }
 
 /* giving back: Treegens 8% + carbon removal 1.5% */
 .impact { display: flex; align-items: center; gap: 1.5rem; margin-top: 3rem; padding: 1.4rem 1.8rem; background: var(--parchment); color: var(--teal); border-radius: 20px; }
-.impact img { width: 150px; flex: none; }
+.impact img { width: 150px; flex: none; transform: translateY(-14%); } /* wordmark sits low in the SVG; lift it onto the text line */
 .impact a { opacity: 1; }
 .site-footer.light .impact { background: var(--sage); }
 .giveback { display: flex; align-items: center; gap: 1.2rem; margin-top: 2rem; padding: 1.1rem 1.6rem; background: var(--parchment); color: var(--teal); border-radius: 20px; font-size: 1rem; }
-.giveback img { width: 120px; flex: none; }
+.giveback img { width: 120px; flex: none; transform: translateY(-14%); }
 @media (max-width: 600px) { .impact, .giveback { flex-direction: column; align-items: flex-start; } }
