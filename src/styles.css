@@ -204,3 +204,8 @@ section { position: relative; }
 .testimonial blockquote::before { content: "“"; display: block; font-size: 4rem; line-height: .6; color: var(--gold, #D9B56A); }
 .testimonial figcaption { display: inline-flex; align-items: center; gap: .9rem; letter-spacing: .08em; }
 .testimonial .avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #D9B56A; color: var(--teal); font: 500 1.6rem var(--serif); object-fit: cover; }
+.impact .climate { flex: none; display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; font-size: .95rem; white-space: nowrap; color: #5a6470; } /* Stripe Climate badge, a bit smaller than the Treegens logo */
+.impact .climate img { width: 34px; }
+@media (max-width: 600px) { .impact .climate { margin-left: 0; } }
+.impact > a:first-child { flex: none; } /* keep the Treegens logo full size */
+.impact { flex-wrap: wrap; } .impact p { flex: 1 1 22rem; } /* badge drops to its own line on narrower screens */
