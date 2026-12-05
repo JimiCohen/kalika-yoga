@@ -1,0 +1,21 @@
+# Kalika Yoga™ website (https://kalika.yoga)
+
+Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Pushing to `main` deploys automatically.
+
+## Run locally
+- `npm install`, then `npm start` (http://localhost:8080)
+- Blog editor locally: `npm run cms` in a second terminal, then open http://localhost:8080/admin/
+
+## Layout
+- `src/index.njk`: home page (hero, mantra, Sadhana programs with Stripe links, About, testimonial, Reflections, Connect)
+- `src/_includes/base.njk`: head (SEO meta, JSON-LD), header, footer (Treegens 8% + Stripe Climate 1.5% giving-back block)
+- `src/_includes/post.njk`: blog post layout
+- `src/reflections/posts/*.md`: blog posts (front matter: title, seoTitle, date, author, description, image, imageAlt, keywords)
+- `src/styles.css`, `src/main.js`: all styling and scroll/parallax effects (vanilla JS, respects prefers-reduced-motion)
+- `src/admin/`: Decap CMS (GitHub backend, login via Netlify OAuth provider)
+- `src/sitemap.njk`, `src/robots.njk`, `src/llms.njk`: SEO / AI-search files
+
+## Rules
+- Every "Kalika Yoga" on HTML pages automatically gets ™ (transform in `eleventy.config.js`); don't add it by hand.
+- Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #DDE2DD, parchment #F7F4EF, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
+- Keep the giving-back statement (8% Treegens, 1.5% carbon removal via Stripe Climate) in the footer and the Sadhana section.
