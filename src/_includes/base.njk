@@ -46,7 +46,9 @@
   "@graph": [
     {
       "@type": "Organization", "@id": site + "/#org", "name": "Kalika Yoga", "url": site + "/",
-      "logo": site + "/img/logo.png", "email": "Hello@kalika.yoga",
+      "logo": { "@type": "ImageObject", "@id": site + "/#logo", "url": site + "/img/logo.png", "contentUrl": site + "/img/logo.png", "width": 700, "height": 700, "caption": "Kalika Yoga lotus logo with the Bija mantra Krim" },
+      "image": { "@id": site + "/#logo" },
+      "email": "Hello@kalika.yoga",
       "description": "Online Vedic Sanskrit mantra meditation, pranayama and Yoga Sadhana programs guided by Satya Mataji Padma, for students worldwide.",
       "founder": { "@id": site + "/#satya" },
       "areaServed": "Worldwide",
@@ -57,16 +59,24 @@
       "image": site + "/img/satya-agni.webp", "worksFor": { "@id": site + "/#org" },
       "knowsAbout": ["Vedic Sanskrit mantra", "Mantra meditation", "Japa", "Pranayama", "Hatha Yoga", "Jnana Yoga", "Kundalini", "Bhakti yoga", "Sound healing"]
     },
-    { "@type": "WebSite", "@id": site + "/#website", "url": site + "/", "name": "Kalika Yoga", "publisher": { "@id": site + "/#org" }, "inLanguage": "en" }
+    { "@type": "WebSite", "@id": site + "/#website", "url": site + "/", "name": "Kalika Yoga", "description": "Online Vedic Sanskrit mantra meditation and Yoga Sadhana with Satya Mataji Padma.", "publisher": { "@id": site + "/#org" }, "inLanguage": "en" },
+    {
+      "@type": "WebPage", "@id": pageUrl + "#webpage", "url": pageUrl, "name": seoTitle or title, "description": description,
+      "isPartOf": { "@id": site + "/#website" }, "about": { "@id": site + "/#org" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": img }, "inLanguage": "en"
+    }
   ]
 } | dump | safe }}
 </script>
 {% if author %}<script type="application/ld+json">
 {{ {
-  "@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": pageUrl,
-  "headline": title, "description": description, "image": img, "keywords": keywords,
-  "datePublished": page.date.toISOString(), "author": { "@id": site + "/#satya", "@type": "Person", "name": "Satya Mataji Padma" },
-  "publisher": { "@id": site + "/#org" }
+  "@context": "https://schema.org", "@type": "BlogPosting", "@id": pageUrl + "#article", "url": pageUrl,
+  "mainEntityOfPage": { "@id": pageUrl + "#webpage" }, "isPartOf": { "@id": site + "/#website" },
+  "headline": title, "description": description,
+  "image": { "@type": "ImageObject", "url": img, "caption": imgAlt }, "keywords": keywords,
+  "datePublished": page.date.toISOString(), "dateModified": page.date.toISOString(), "inLanguage": "en",
+  "author": { "@type": "Person", "@id": site + "/#satya", "name": "Satya Mataji Padma", "url": site + "/#about" },
+  "publisher": { "@type": "Organization", "@id": site + "/#org", "name": "Kalika Yoga", "logo": { "@type": "ImageObject", "url": site + "/img/logo.png", "width": 700, "height": 700 } }
 } | dump | safe }}
 </script>{% endif %}
 {% if schema %}<script type="application/ld+json">{{ schema | dump | safe }}</script>{% endif %}

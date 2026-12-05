@@ -195,7 +195,7 @@ schema:
   <figure class="wrap reveal">
     <span class="eyebrow">Testimonial</span>
     <blockquote>I'm better financially, that's for sure. And that's not the most important, I found my drive again, something I'm passionate about and that can bring me money at the same time. I feel so much better now.</blockquote>
-    <figcaption><img class="avatar" src="/img/maciej.webp" alt="Maciej" width="64" height="64" loading="lazy">Maciej, China</figcaption>
+    <figcaption><img class="avatar" src="/img/maciej.webp" alt="Portrait of Maciej, a Kalika Yoga student" width="64" height="64" loading="lazy">Maciej, China</figcaption>
   </figure>
 </section>
 
@@ -206,7 +206,7 @@ schema:
     <h2 class="reveal" style="--i:1">Mantra &amp; Yoga Wisdom</h2>
     {%- for post in collections.posts | reverse | head(3) %}
     <a class="post-card reveal" style="--i:{{ loop.index }}" href="{{ post.url }}">
-      <div class="media"><img src="{{ post.data.image or '/img/kunzite-mala.webp' }}" alt="{{ post.data.imageAlt }}" data-speed="0.08" loading="lazy"></div>
+      <div class="media"><img src="{{ post.data.image or '/img/kunzite-mala.webp' }}" alt="{{ (post.data.imageAlt or post.data.title) if post.data.image else 'Natural kunzite mala with a pale pink tassel on woven Balinese textile' }}" data-speed="0.08" loading="lazy"></div>
       <div class="body">
         <span class="eyebrow">{{ post.date | readableDate }} · {{ post.data.author }}</span>
         <h3>{{ post.data.title }}</h3>

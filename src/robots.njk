@@ -3,7 +3,32 @@ permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
 # Search engines and AI assistants are welcome to read and cite this site.
+# (The blog editor at /admin/ is private and is kept out of every group.)
+
 User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+
+# AI search and assistants
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin/
 

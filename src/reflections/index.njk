@@ -11,7 +11,7 @@ description: Reflections on Vedic Sanskrit mantra, sadhana, pranayama and devoti
     <div style="display:grid;gap:2rem;margin-top:3rem">
     {%- for post in collections.posts | reverse %}
       <a class="post-card reveal" href="{{ post.url }}">
-        <div class="media"><img src="{{ post.data.image or '/img/kunzite-mala.webp' }}" alt="{{ post.data.imageAlt }}" data-speed="0.08" loading="lazy"></div>
+        <div class="media"><img src="{{ post.data.image or '/img/kunzite-mala.webp' }}" alt="{{ (post.data.imageAlt or post.data.title) if post.data.image else 'Natural kunzite mala with a pale pink tassel on woven Balinese textile' }}" data-speed="0.08" loading="lazy"></div>
         <div class="body">
           <span class="eyebrow">{{ post.date | readableDate }} · {{ post.data.author }}</span>
           <h3>{{ post.data.title }}</h3>
