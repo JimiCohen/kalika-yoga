@@ -1,7 +1,7 @@
-# Blog editor at /admin. Satya logs in with GitHub; each saved post commits to the repo and the host rebuilds the site.
+# Blog editor at /admin. log in with the kalikayoga369 GitHub account; each saved post commits to the repo and the host rebuilds the site.
 backend:
   name: github
-  repo: JimiCohen/kalika-yoga
+  repo: kalikayoga369/kalika-yoga
   branch: main
 local_backend: true          # lets `npm run cms` + `npm start` edit posts on this computer without logging in
 
