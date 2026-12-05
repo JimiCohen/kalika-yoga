@@ -94,7 +94,7 @@ section { position: relative; }
 /* Sacred sound — sticky AUM */
 .sound { background: var(--charcoal); color: var(--parchment); height: 260vh; }
 .sound .stick { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
-.sound .om { position: absolute; font: 400 min(70vw, 70vh)/1 var(--serif); background: linear-gradient(135deg, #f3dfa8, var(--gold), #7d1d5f); -webkit-background-clip: text; background-clip: text; color: transparent; transform: scale(calc(.4 + var(--pr, 0) * 1.4)) rotate(calc(var(--pr, 0) * 40deg)); opacity: calc(1 - var(--pr, 0) * .85); }
+.sound .om { position: absolute; width: min(46vw, 46vh); aspect-ratio: 1080 / 920; background: linear-gradient(135deg, #f3dfa8, var(--gold), #7d1d5f); -webkit-mask: url(/img/om.svg) center / contain no-repeat; mask: url(/img/om.svg) center / contain no-repeat; transform: scale(calc(.4 + var(--pr, 0) * 1.4)) rotate(calc(var(--pr, 0) * 40deg)); opacity: calc(1 - var(--pr, 0) * .85); }
 .sound .rings span { position: absolute; left: 50%; top: 50%; width: 30vmin; aspect-ratio: 1; border: 1px solid rgb(217 181 106 / .5); border-radius: 50%; translate: -50% -50%; animation: ring 6s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
 @keyframes ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(4); opacity: 0; } }
 .sound .copy { position: relative; max-width: 40rem; padding: 0 16px; opacity: clamp(0, calc(var(--pr, 0) * 3 - .9), 1); transform: translateY(calc((1 - var(--pr, 0)) * 80px)); }
