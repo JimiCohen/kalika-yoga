@@ -23,7 +23,7 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Publish date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
       - { label: Author, name: author, widget: string, default: Satya }
-      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Cover image, name: image, widget: image, required: false, hint: "Also shown when this post is shared (iMessage, WhatsApp, social media). Leave empty to use the Kalika Yoga logo. Best size: 1200 x 630, under 300 KB." }
       - { label: "Cover image alt text (describe the image for SEO and screen readers)", name: imageAlt, widget: string, required: false }
       - { label: "Summary / SEO description (shown on cards and in Google)", name: description, widget: text }
       - { label: "SEO page title (shown in Google and the browser tab)", name: seoTitle, widget: string, required: false }
