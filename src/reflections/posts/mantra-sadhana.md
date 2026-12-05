@@ -35,16 +35,6 @@ keywords:
   - attract abundance
   - classical yoga
   - tantra
-  - <a href="../index.html#mantra">Mantra</a>
-  - <a href="../index.html#sadhana">Services</a>
-  - <a href="../index.html#about">About</a>
-  - <a href="../privacy.html">Privacy Policy</a>
-  - <a href="mailto:Hello@kalika.yoga">Hello@kalika.yoga</a>
-  - <a href="../index.html#connect">Free Consultation</a>
-  - <a href="https://youtube.com/@kalikayoga">YouTube</a>
-  - <a href="https://www.instagram.com/kalikayoga">Instagram</a>
-  - <a href="https://x.com/kalikayoga">X</a>
-  - <a href="https://www.tiktok.com/@kalika.yoga">TikTok</a>
 ---
 
 ## What Is Mantra?

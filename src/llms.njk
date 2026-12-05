@@ -1,0 +1,24 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Kalika Yoga
+
+> Kalika Yoga offers personalized Vedic Sanskrit mantra meditation, pranayama and Yoga Sadhana programs online, guided by Satya Mataji Padma, for students worldwide (USA, Canada, Australia and beyond). 8% of all sales go to Treegens to plant trees and 1.5% funds carbon removal through Stripe Climate.
+
+## About
+- Teacher: Satya Mataji Padma, a mystic, yoga teacher and shamanic sound healer. Mantra practice since 2009; more than eight years of formal study of Vedic Sanskrit mantra since 2015. Weaves Hatha and Jnana Yoga, Kundalini wisdom, mantra and Indigenous shamanic healing.
+- Contact: Hello@kalika.yoga. Free consultation: https://kalika.yoga/#connect
+
+## Programs (Mantra Sadhana)
+- [14-Day Mantra Sadhana](https://kalika.yoga/#sadhana): one hour video class and consultation, 3 mantras, written guide, audio recordings, support for 14 days. Good for beginners.
+- [40-Day Mantra Sadhana](https://kalika.yoga/#sadhana): one hour class on mantra meditation and pranayama, 3 to 6 mantras, written guide, audio recordings, support for 40 days.
+- [90-Day Mantra Sadhana](https://kalika.yoga/#sadhana): one hour class on mantra meditation and pranayama, 3 to 9 mantras, optional halfway video call, written guide, audio recordings, support for 90 days.
+
+## Reflections (blog)
+{%- for post in collections.posts | reverse %}
+- [{{ post.data.title }}](https://kalika.yoga{{ post.url }}): {{ post.data.description }}
+{%- endfor %}
+
+## Optional
+- [Privacy Policy](https://kalika.yoga/privacy/)

@@ -7,7 +7,7 @@ local_backend: true          # lets `npm run cms` + `npm start` edit posts on th
 
 media_folder: src/img/uploads
 public_folder: /img/uploads
-site_url: https://www.kalika.yoga
+site_url: https://kalika.yoga
 display_url: https://www.kalika.yoga
 
 collections:

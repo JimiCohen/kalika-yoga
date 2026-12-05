@@ -6,9 +6,50 @@
 <title>{{ seoTitle or title }}</title>
 <meta name="description" content="{{ description }}">
 {% if keywords %}<meta name="keywords" content="{{ keywords | join(', ') }}">{% endif %}
+{%- set site = "https://kalika.yoga" %}
+{%- set pageUrl = site + page.url %}
+{%- set img = site + (image or ogImage or "/img/satya-agni.webp") %}
+<link rel="canonical" href="{{ pageUrl }}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Kalika Yoga">
+<meta property="og:type" content="{{ 'article' if author else 'website' }}">
+<meta property="og:url" content="{{ pageUrl }}">
 <meta property="og:title" content="{{ seoTitle or title }}">
 <meta property="og:description" content="{{ description }}">
-<meta property="og:image" content="{{ ogImage or '/img/logo.png' }}">
+<meta property="og:image" content="{{ img }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kalikayoga">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization", "@id": site + "/#org", "name": "Kalika Yoga", "url": site + "/",
+      "logo": site + "/img/logo.png", "email": "Hello@kalika.yoga",
+      "description": "Online Vedic Sanskrit mantra meditation, pranayama and Yoga Sadhana programs guided by Satya Mataji Padma, for students worldwide.",
+      "founder": { "@id": site + "/#satya" },
+      "areaServed": "Worldwide",
+      "sameAs": ["https://youtube.com/@kalikayoga", "https://www.instagram.com/kalikayoga", "https://x.com/kalikayoga", "https://www.tiktok.com/@kalika.yoga"]
+    },
+    {
+      "@type": "Person", "@id": site + "/#satya", "name": "Satya Mataji Padma", "jobTitle": "Mantra and yoga teacher, shamanic sound healer",
+      "image": site + "/img/satya-agni.webp", "worksFor": { "@id": site + "/#org" },
+      "knowsAbout": ["Vedic Sanskrit mantra", "Mantra meditation", "Japa", "Pranayama", "Hatha Yoga", "Jnana Yoga", "Kundalini", "Bhakti yoga", "Sound healing"]
+    },
+    { "@type": "WebSite", "@id": site + "/#website", "url": site + "/", "name": "Kalika Yoga", "publisher": { "@id": site + "/#org" }, "inLanguage": "en" }
+  ]
+} | dump | safe }}
+</script>
+{% if author %}<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org", "@type": "BlogPosting", "mainEntityOfPage": pageUrl,
+  "headline": title, "description": description, "image": img, "keywords": keywords,
+  "datePublished": page.date.toISOString(), "author": { "@id": site + "/#satya", "@type": "Person", "name": "Satya Mataji Padma" },
+  "publisher": { "@id": site + "/#org" }
+} | dump | safe }}
+</script>{% endif %}
+{% if schema %}<script type="application/ld+json">{{ schema | dump | safe }}</script>{% endif %}
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
