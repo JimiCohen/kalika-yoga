@@ -1,0 +1,31 @@
+# Blog editor at /admin. Satya logs in with GitHub; each saved post commits to the repo and the host rebuilds the site.
+backend:
+  name: github
+  repo: JimiCohen/kalika-yoga
+  branch: main
+local_backend: true          # lets `npm run cms` + `npm start` edit posts on this computer without logging in
+
+media_folder: src/img/uploads
+public_folder: /img/uploads
+site_url: https://www.kalika.yoga
+display_url: https://www.kalika.yoga
+
+collections:
+  - name: reflections
+    label: Reflections (Blog)
+    label_singular: Post
+    folder: src/reflections/posts
+    create: true
+    slug: "{{slug}}"
+    preview_path: "reflections/{{slug}}/"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { label: Author, name: author, widget: string, default: Satya }
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: "Cover image alt text (describe the image for SEO and screen readers)", name: imageAlt, widget: string, required: false }
+      - { label: "Summary / SEO description (shown on cards and in Google)", name: description, widget: text }
+      - { label: "SEO page title (shown in Google and the browser tab)", name: seoTitle, widget: string, required: false }
+      - { label: Tags, name: keywords, widget: list, required: false, hint: "One tag per item, e.g. mantra, japa, pranayama" }
+      - { label: Article, name: body, widget: markdown }

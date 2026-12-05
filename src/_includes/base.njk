@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seoTitle or title }}</title>
+<meta name="description" content="{{ description }}">
+{% if keywords %}<meta name="keywords" content="{{ keywords | join(', ') }}">{% endif %}
+<meta property="og:title" content="{{ seoTitle or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ ogImage or '/img/logo.png' }}">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+{% if progressBar %}<div class="progress" data-progress="page"></div>{% endif %}
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="Kalika Yoga lotus logo with the Bija mantra Krim" width="44" height="44">Kalika Yoga</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="/#mantra">Mantra</a></li>
+      <li><a href="/#sadhana">Services</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/reflections/">Reflections</a></li>
+      <li><a href="/#connect">Connect</a></li>
+    </ul>
+    <a class="btn" href="/#connect">Free Consultation</a>
+  </nav>
+</header>
+
+{{ content | safe }}
+
+<footer class="site-footer{% if lightFooter %} light{% endif %}">
+  <div class="wrap grid">
+    <div>
+      <div class="logo-name"><i aria-hidden="true"></i>Kalika Yoga</div>
+      <p>Offering personalized Mantra Meditation and Yoga Sadhana practices online to aspirants worldwide, including the USA, Canada, Australia and beyond.</p>
+    </div>
+    <div><h4>Explore</h4><ul><li><a href="/#mantra">Mantra</a></li><li><a href="/#sadhana">Services</a></li><li><a href="/#about">About</a></li><li><a href="/reflections/">Reflections</a></li><li><a href="/privacy/">Privacy Policy</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:Hello@kalika.yoga">Hello@kalika.yoga</a></li><li><a href="/#connect">Free Consultation</a></li></ul></div>
+    <div><h4>Social</h4><ul><li><a href="https://youtube.com/@kalikayoga">YouTube</a></li><li><a href="https://www.instagram.com/kalikayoga">Instagram</a></li><li><a href="https://x.com/kalikayoga">X</a></li><li><a href="https://www.tiktok.com/@kalika.yoga">TikTok</a></li></ul></div>
+  </div>
+  <div class="wrap impact">
+    <a href="https://treegens.org" aria-label="Treegens"><img src="/img/treegens-logo.svg" alt="Treegens logo" width="150" height="34" loading="lazy"></a>
+    <p><strong>Every purchase gives back.</strong> 8% of all sales goes to <a href="https://treegens.org">Treegens</a> to plant trees, and 1.5% funds carbon removal through Stripe Climate.</p>
+  </div>
+  <div class="wrap base"><span>© <span class="year">2026</span> Kalika Yoga</span><a href="/privacy/">Privacy Policy</a></div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>
