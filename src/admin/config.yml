@@ -8,7 +8,7 @@ local_backend: true          # lets `npm run cms` + `npm start` edit posts on th
 media_folder: src/img/uploads
 public_folder: /img/uploads
 site_url: https://kalika.yoga
-display_url: https://www.kalika.yoga
+display_url: https://kalika.yoga
 
 collections:
   - name: reflections
@@ -29,3 +29,12 @@ collections:
       - { label: "SEO page title (shown in Google and the browser tab)", name: seoTitle, widget: string, required: false }
       - { label: Tags, name: keywords, widget: list, required: false, hint: "One tag per item, e.g. mantra, japa, pranayama" }
       - { label: Article, name: body, widget: markdown }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: site
+        label: Scheduling
+        file: src/_data/site.json
+        fields:
+          - { label: "Booking link (e.g. https://cal.com/satya/first-class)", name: bookingUrl, widget: string, required: false, hint: "Shown on the page people see after the enrollment form, so they can book their first class. Leave empty to hide it." }
