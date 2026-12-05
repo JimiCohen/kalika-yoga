@@ -10,7 +10,7 @@
 {%- set pageUrl = site + page.url %}
 {%- set img = site + (image or ogImage or "/img/satya-agni.webp") %}
 <link rel="canonical" href="{{ pageUrl }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{{ 'noindex, nofollow' if noindex else 'index, follow, max-image-preview:large' }}">
 <meta property="og:site_name" content="Kalika Yoga">
 <meta property="og:type" content="{{ 'article' if author else 'website' }}">
 <meta property="og:url" content="{{ pageUrl }}">

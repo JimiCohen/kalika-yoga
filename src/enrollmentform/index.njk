@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: Enrollment Form | Kalika Yoga
+description: Thank you for choosing your Mantra Sadhana. Tell Satya a little about yourself so she can prepare your practice.
+lightFooter: true
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<main class="connect pad" style="padding-top:9rem">
+  <div class="lotus-bg" data-rotate="0.03" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal">Thank you for enrolling</span>
+    <h1 class="reveal" style="--i:1">Your Sadhana Begins</h1>
+    <p class="reveal" style="--i:2; max-width:38rem; margin-inline:auto">Your payment is complete. Share a little about yourself so Satya can prepare mantras tailored to your path. She'll be in touch by email to schedule your first class.</p>
+    <form name="enrollment" method="POST" action="/enrollmentform/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="reveal" style="--i:3">
+      <input type="hidden" name="form-name" value="enrollment">
+      <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+      <div class="row">
+        <label>First name *<input name="first-name" required autocomplete="given-name"></label>
+        <label>Last name<input name="last-name" autocomplete="family-name"></label>
+      </div>
+      <label>Email *<input type="email" name="email" required autocomplete="email"></label>
+      <label class="check"><input type="checkbox" name="newsletter" value="yes"> Sign up for news and updates</label>
+      <label>Which path did you choose? *
+        <select name="path" required>
+          <option value="">Select an option</option>
+          <option value="14">14-Day Mantra Sadhana</option>
+          <option value="40">40-Day Mantra Sadhana</option>
+          <option value="90">90-Day Mantra Sadhana</option>
+        </select>
+      </label>
+      <fieldset class="choice">
+        <legend>Have you practiced mantra before? *</legend>
+        <label><input type="radio" name="practiced-before" value="Yes" required> Yes</label>
+        <label><input type="radio" name="practiced-before" value="No"> No</label>
+      </fieldset>
+      <label>What are you seeking? *<textarea name="seeking" rows="4" required placeholder="Share what you'd love to invite into your life."></textarea></label>
+      <label>What city and country do you live in, and what is your time zone? *<input name="location-timezone" required placeholder="e.g. Ubud, Indonesia (GMT+8)"></label>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </div>
+</main>
+<script>
+  // Stripe redirects here with ?path=14|40|90, so the path is pre-selected.
+  const p = new URLSearchParams(location.search).get("path");
+  if (p) document.querySelector('select[name="path"]').value = p;
+</script>
