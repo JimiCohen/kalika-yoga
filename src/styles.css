@@ -298,11 +298,17 @@ section { position: relative; }
   .about-hero .yantra { width: var(--s); margin-top: 74px; }
   /* name sits just below the yantra's centre, as before */
   .about-hero .particles { position: absolute; inset: 0; }
-  .about-hero .hero-inner { padding: calc(74px + var(--s) * .088) 16px 0; }
+  .about-hero .hero-inner { padding: calc(74px + var(--s) * .34) 16px 0; } /* name over the lower petals, as on phones */
 }
 /* About text: wider column, slightly smaller photo, no lone last words */
-.about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+@media (min-width: 761px) { .about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
 .about-photo { max-width: 30rem; margin-inline: auto; width: 100%; }
+/* phones: one column, photo (smaller) with caption on top, text below */
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-photo { max-width: 260px; }
+  .about-photo .media { aspect-ratio: 4/5; }
+}
 .about-story { max-width: 42rem; }
 .about-story p { text-wrap: balance; }
 /* About closing section on phones: the whole lotus stays on screen while it turns */
