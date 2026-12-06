@@ -1,0 +1,54 @@
+---
+layout: base.njk
+permalink: /services/
+title: Mantra Sadhana Programs | Kalika Yoga
+description: Choose a 14, 40 or 90 day Mantra Sadhana with Kalika Yoga. Personalized Vedic Sanskrit mantras, a one hour video class, written guide, audio recordings and support throughout, online worldwide.
+schema:
+  "@context": https://schema.org
+  "@type": ItemList
+  name: Mantra Sadhana programs
+  itemListElement:
+    - "@type": Service
+      name: 14-Day Mantra Sadhana
+      serviceType: Online mantra meditation program
+      description: "A guided 14 day practice with a one hour video class and consultation, 3 Vedic Sanskrit mantras, a written guide, audio recordings and support throughout."
+      provider: { "@id": "https://kalika.yoga/#org" }
+      areaServed: Worldwide
+      offers: { "@type": Offer, url: "https://buy.stripe.com/7sYbJ1ghy4i8g1zecO8k80e", availability: "https://schema.org/InStock" }
+    - "@type": Service
+      name: 40-Day Mantra Sadhana
+      serviceType: Online mantra meditation program
+      description: "A 40 day practice with a one hour video class and consultation on mantra meditation and pranayama, 3 to 6 mantras, a written guide, audio recordings and support throughout."
+      provider: { "@id": "https://kalika.yoga/#org" }
+      areaServed: Worldwide
+      offers: { "@type": Offer, url: "https://buy.stripe.com/eVqcN5ghycOE5mVecO8k80d", availability: "https://schema.org/InStock" }
+    - "@type": Service
+      name: 90-Day Mantra Sadhana
+      serviceType: Online mantra meditation program
+      description: "A fully guided 90 day practice with a one hour video class and consultation on mantra meditation and pranayama, 3 to 9 mantras, an optional halfway video call, a written guide, audio recordings and support throughout."
+      provider: { "@id": "https://kalika.yoga/#org" }
+      areaServed: Worldwide
+      offers: { "@type": Offer, url: "https://buy.stripe.com/eVq6oH5CU8yo02B0lY8k802", availability: "https://schema.org/InStock" }
+---
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glyph yantra two" style="--src:url(/img/yantra.png)" data-rotate="-0.02" data-speed="0.15" aria-hidden="true"></div>
+  <div class="glyph yantra" style="--src:url(/img/yantra.png)" data-rotate="0.05" data-speed="0.35" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+  <div class="hero-inner" data-speed="-0.25">
+    <div class="glyph lotus" style="--src:url(/img/logo.png)" role="img" aria-label="Kalika Yoga lotus with Krim"></div>
+    <h1>Your Mantra Sadhana</h1>
+    <p>Personalized Vedic Sanskrit mantra practices, guided online and tailored to your Sankalpa. Choose a 14, 40 or 90 day journey.</p>
+    <a class="btn light" href="#sadhana">View Programs</a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+{% include "sadhana.njk" %}
+
+{% include "connect.njk" %}
+
+</main>

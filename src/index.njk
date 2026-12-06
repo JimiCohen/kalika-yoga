@@ -110,66 +110,7 @@ schema:
   </div>
 </section>
 
-<!-- SADHANA PATHS -->
-<section class="paths pad" id="sadhana">
-  <div class="glyph bg" style="--src:url(/img/yantra.png)" data-rotate="0.03" aria-hidden="true"></div>
-  <div class="wrap">
-    <span class="eyebrow reveal">Your Mantra Sadhana</span>
-    <h2 class="reveal" style="--i:1">Choose the journey that calls to you</h2>
-    <p class="reveal" style="--i:2; max-width:44rem">Sadhana is a spiritual way of life and discipline, anchoring the Divine into all you say, think, feel and do. It creates a healthy lifestyle that allows you to access more prana, or life force, making it easier to live a life you love.</p>
-
-    <div class="cards">
-      <article class="card reveal">
-        <div class="days">14<small>Day Mantra Sadhana</small></div>
-        <ul>
-          <li>One hour video class and consultation on mantra meditation</li>
-          <li>3 mantras</li>
-          <li>Ideal for beginners or seasoned practitioners seeking a shorter guided practice</li>
-          <li>Comprehensive written guide</li>
-          <li>Audio recordings</li>
-          <li>My support throughout your 14 days</li>
-        </ul>
-        <a class="btn light" href="https://buy.stripe.com/7sYbJ1ghy4i8g1zecO8k80e">Book Now</a>
-      </article>
-      <article class="card feature reveal" style="--i:1">
-        <div class="days">40<small>Day Mantra Sadhana</small></div>
-        <ul>
-          <li>One hour video class and consultation on mantra meditation and pranayama</li>
-          <li>3–6 mantras</li>
-          <li>Suits beginners and seasoned practitioners</li>
-          <li>Comprehensive written guide</li>
-          <li>Audio recordings</li>
-          <li>My support throughout your 40 days</li>
-        </ul>
-        <a class="btn light" href="https://buy.stripe.com/eVqcN5ghycOE5mVecO8k80d">Book Now</a>
-      </article>
-      <article class="card reveal" style="--i:2">
-        <div class="days">90<small>Day Mantra Sadhana</small></div>
-        <ul>
-          <li>One hour video class and consultation on mantra meditation and pranayama</li>
-          <li>3–9 mantras</li>
-          <li>Optional 45 minute video call at the halfway point for more advanced guidance</li>
-          <li>Suits beginners seeking a fully guided experience or seasoned practitioners aiming to deepen their practice</li>
-          <li>Comprehensive written guide</li>
-          <li>Audio recordings</li>
-          <li>My support throughout your 90 days</li>
-        </ul>
-        <a class="btn light" href="https://buy.stripe.com/eVq6oH5CU8yo02B0lY8k802">Book Now</a>
-      </article>
-    </div>
-
-    <p class="giveback reveal"><img src="/img/treegens-logo.svg" alt="Treegens logo" width="120" height="27" loading="lazy"><span><strong>Your Sadhana gives back:</strong> 8% of every purchase goes to Treegens to plant trees, and 1.5% funds carbon removal through Stripe Climate.</span></p>
-
-    <div class="steps" data-progress="track">
-      <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 4 100"><line x1="2" y1="0" x2="2" y2="100" pathLength="1"/></svg>
-      <span class="eyebrow" style="margin-bottom:-1.5rem">How to Enroll</span>
-      <div class="reveal"><span class="n">1</span><h3>Choose your path</h3><p>Select 14, 40 or 90 days and complete payment.</p></div>
-      <div class="reveal"><span class="n">2</span><h3>Share your details</h3><p>Fill out the short enrollment form with the link that appears after payment.</p></div>
-      <div class="reveal"><span class="n">3</span><h3>Schedule your class</h3><p>I'll email you within 24 hours to arrange your Google Meet video class.</p></div>
-      <div class="reveal"><span class="n">4</span><h3>Begin your Sadhana</h3><p>Receive your mantras, written guide and audio recordings.</p></div>
-    </div>
-  </div>
-</section>
+{% include "sadhana.njk" %}
 
 <!-- TESTIMONIAL -->
 <section class="testimonial pad">
@@ -200,23 +141,6 @@ schema:
   </div>
 </section>
 
-<!-- CONNECT -->
-<section class="connect pad" id="connect">
-  <div class="lotus-bg" data-rotate="0.03" aria-hidden="true"></div>
-  <div class="wrap">
-    <span class="eyebrow reveal">Connect</span>
-    <h2 class="reveal" style="--i:1">Begin Your Journey</h2>
-    <p class="reveal" style="--i:2; max-width:38rem; margin-inline:auto">Ready to explore what Mantra Meditation can do for you? Reach out for a complimentary consultation and we'll create a Yoga Sadhana that's tailored to your specific needs.</p>
-    <form id="consult-form" class="reveal" style="--i:3">
-      <div class="row">
-        <label>First name<input name="first" required autocomplete="given-name"></label>
-        <label>Last name<input name="last" required autocomplete="family-name"></label>
-      </div>
-      <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      <label>What are you seeking?<textarea name="seeking" rows="4" required placeholder="Share what you'd love to invite into your life."></textarea></label>
-      <button class="btn" type="submit">Submit</button>
-    </form>
-  </div>
-</section>
+{% include "connect.njk" %}
 
 </main>

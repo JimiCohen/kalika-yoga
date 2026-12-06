@@ -231,9 +231,10 @@ section { position: relative; }
 }
 
 /* ---------- About page ---------- */
-.about-hero { min-height: 88svh; }
+.about-hero { min-height: 88svh; background: radial-gradient(ellipse at 50% 45%, #4a0a43 0%, var(--plum) 55%, #1a0018 120%); }
+.about-hero .yantra { opacity: .34; background: linear-gradient(135deg, #f3dfa8, #c98bb8 45%, #7d1d5f); }
+.about-hero .glow { background: radial-gradient(circle, rgb(201 139 184 / .35), transparent 65%); }
 .about-hero .hero-eyebrow { color: var(--gold); opacity: 0; animation: word 1.4s var(--ease) .1s forwards; }
-.about-hero p { font-size: 1.15rem; }
 .portrait { overflow: hidden; }
 .portrait .bg-yantra { position: absolute; width: 520px; aspect-ratio: 1; left: -180px; top: 8%; opacity: .08; background: var(--plum); -webkit-mask: url(/img/yantra.png) center / contain no-repeat; mask: url(/img/yantra.png) center / contain no-repeat; }
 .arch-glow { box-shadow: 0 0 0 10px var(--parchment), 0 0 0 11px var(--gold), 0 40px 80px -40px rgb(46 0 42 / .6); overflow: hidden; }
@@ -241,35 +242,12 @@ section { position: relative; }
 .journey .bg { position: absolute; width: 900px; aspect-ratio: 1; left: 50%; top: 50%; margin: -450px 0 0 -450px; opacity: .07; }
 .journey .steps { margin-top: 2rem; gap: 4rem; }
 .journey .steps .n { font-size: .7rem; }
-.year-tag { display: block; font: italic 400 clamp(2.6rem, 6vw, 4rem)/1 var(--serif); color: var(--gold); opacity: .9; margin-bottom: .3rem; }
 .journey .steps h3 { color: var(--parchment); }
-/* the mantra: each word glows in as you scroll */
-.gift { background: var(--charcoal); color: var(--parchment); height: 220vh; }
-.gift .stick { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
-.gift .rings span { position: absolute; left: 50%; top: 50%; width: 30vmin; aspect-ratio: 1; border: 1px solid rgb(217 181 106 / .5); border-radius: 50%; translate: -50% -50%; animation: ring 6s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
-.gift .copy { position: relative; padding: 0 16px; }
-.mantra-words { font: italic 400 clamp(2.6rem, 9vw, 7rem)/1.15 var(--serif); }
-.mantra-words span { display: inline-block; color: var(--gold); opacity: clamp(.12, calc(var(--pr, 0) * 5.5 - var(--i) - .3), 1); filter: blur(calc(clamp(0, calc(1 - (var(--pr, 0) * 5.5 - var(--i) - .3)), 1) * 6px)); transform: translateY(calc(clamp(0, calc(1 - (var(--pr, 0) * 5.5 - var(--i) - .3)), 1) * 20px)); text-shadow: 0 0 40px rgb(217 181 106 / .45); }
-/* woven lineages orbit */
-.woven { background: var(--sage); overflow: hidden; }
-.orbit-wrap { position: relative; width: min(500px, 100%); aspect-ratio: 1; margin-inline: auto; container-type: size; }
-.orbit-wrap::before { content: ""; position: absolute; inset: 12%; border: 1px dashed rgb(46 0 42 / .35); border-radius: 50%; }
-.lotus-core { position: absolute; inset: 34%; background: var(--plum); animation: float 6s ease-in-out infinite; }
-.orbit { position: absolute; inset: 0; }
-.orbit span { position: absolute; left: 50%; top: 50%; width: 8.5rem; margin: -1.6rem 0 0 -4.25rem; min-height: 3.2rem; display: grid; place-items: center; text-align: center; padding: .4rem .7rem; font: 500 .72rem/1.25 var(--sans); letter-spacing: .12em; text-transform: uppercase; background: var(--parchment); color: var(--plum); border: 1px solid var(--gold); border-radius: 999px; transition: background .4s, color .4s; }
-.orbit span { transform: rotate(var(--a)) translateY(-38cqh) rotate(calc(-1 * var(--a))) rotate(calc(var(--r, 0) * -1deg)); }
-.orbit span:hover { background: var(--plum); color: var(--parchment); }
-@media (max-width: 760px) { .woven .split > div:last-child { order: -1; } .orbit span { width: 7rem; margin-left: -3.5rem; font-size: .62rem; letter-spacing: .08em; } }
-/* artist: mandala blooms as the section enters */
-.artist { background: var(--plum); color: var(--parchment); text-align: center; overflow: hidden; min-height: 80svh; display: grid; place-items: center; }
-.artist .wrap { position: relative; max-width: 40rem; }
-.artist h2 { color: var(--gold); }
-.artist .mandala { position: absolute; left: 50%; top: 50%; width: min(120vmin, 900px); aspect-ratio: 1; translate: -50% -50%; opacity: calc(.06 + var(--pr, 0) * .16); transform: scale(calc(.5 + var(--pr, 0) * .6)) rotate(calc(var(--pr, 0) * 120deg)); }
+.journey .mantra-line { color: var(--gold); margin: 1rem 0 0; }
+.year-tag { display: block; font: italic 400 clamp(2.6rem, 6vw, 4rem)/1 var(--serif); color: var(--gold); opacity: .9; margin-bottom: .3rem; }
 .btn.ghost { background: transparent; color: var(--teal); }
 .btn.ghost:hover { background: var(--teal); color: var(--parchment); }
 .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.2rem; }
 @media (prefers-reduced-motion: reduce) {
-  .gift { height: auto; } .gift .stick { position: relative; }
-  .mantra-words span { opacity: 1; filter: none; transform: none; }
   .about-hero .hero-eyebrow { opacity: 1; }
 }
