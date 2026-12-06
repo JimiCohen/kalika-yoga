@@ -26,10 +26,11 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - `src/admin/`: Decap CMS (GitHub backend, login via Netlify OAuth provider)
 - `src/_data/seo.json`: tab/Google title, Google description and keywords for every main page (pages pick theirs via `seoPage` in front matter); the owner edits it at /admin, Settings > Page SEO. Change SEO there, not in the page files.
 - `src/sitemap.njk`, `src/robots.njk`, `src/llms.njk`: SEO / AI-search files
+- `ai-seo/llms.md`: the words of /llms.txt (AI search summary). The owner edits it on GitHub (how-to in `ai-seo/README.md`); `src/llms.njk` only adds the blog post list. Edit AI-search text there, not in `src/llms.njk`.
 
 ## Rules
 - Every "Kalika Yoga" on HTML pages automatically gets ™ (transform in `eleventy.config.js`); don't add it by hand.
 - Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #C5D0AE, parchment #FFF7DE, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
 - Keep the giving-back statement (8% Treegens, 1.5% carbon removal via Stripe Climate) in the footer and the Sadhana section.
 - Never reword the owner's text, and don't add new headings or labels without asking. The offerings are "Sadhanas", never "programs".
-- The About text in `src/about.njk` (five paragraphs, from "Satya Mataji Padma is a mystic…" to "…blossom throughout the world.") is the owner's own wording, given on 2026-12-06. Never reword, shorten, split or reorder it; use it word for word anywhere else it appears (e.g. `src/llms.njk`).
+- The About text in `src/about.njk` (five paragraphs, from "Satya Mataji Padma is a mystic…" to "…blossom throughout the world.") is the owner's own wording, given on 2026-12-06. Never reword, shorten, split or reorder it; use it word for word anywhere else it appears (e.g. `ai-seo/llms.md`).
