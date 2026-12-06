@@ -316,3 +316,13 @@ section { position: relative; }
   .about-cta { min-height: 100vw; display: grid; align-items: center; }
   .about-cta .lotus-bg { width: 84vw; height: 84vw; left: 8vw; top: calc(50% - 42vw); bottom: auto; }
 }
+
+/* About, phones only: photo + caption are 2/3 of the text column; less space before Begin Your Journey,
+   with the turning lotus rising behind the last paragraph */
+@media (max-width: 760px) {
+  .about-photo { width: calc(min(100%, 34rem) * 2 / 3); max-width: none; }
+  .about-photo .media { width: calc(100% - 22px); margin-inline: auto; } /* + the 11px gold frame each side = 2/3 */
+  .portrait { padding-bottom: 1.5rem; }
+  .about-cta { min-height: 0; padding: 2.5rem 0 3.5rem; overflow: visible; }
+  .about-cta .lotus-bg { top: auto; bottom: 0; }
+}
