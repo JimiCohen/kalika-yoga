@@ -24,5 +24,5 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 
 ## Rules
 - Every "Kalika Yoga" on HTML pages automatically gets ™ (transform in `eleventy.config.js`); don't add it by hand.
-- Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #DDE2DD, parchment #F7F4EF, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
+- Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #DDE2DD, parchment #FFF7DE, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
 - Keep the giving-back statement (8% Treegens, 1.5% carbon removal via Stripe Climate) in the footer and the Sadhana section.
