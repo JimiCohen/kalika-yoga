@@ -45,7 +45,12 @@ function frame() {
     const r = el.parentElement.getBoundingClientRect();
     el.style.setProperty('--y', ((r.top + r.height / 2 - vh / 2) * -el.dataset.speed).toFixed(1));
   }
-  for (const el of rotors) el.style.setProperty('--r', (y * el.dataset.rotate).toFixed(2));
+  // each turning graphic starts upright and only turns once it has scrolled into view
+  for (const el of rotors) {
+    const top = el.offsetParent ? el.offsetParent.getBoundingClientRect().top + y + el.offsetTop : 0;
+    const start = Math.max(0, top - vh);
+    el.style.setProperty('--r', (Math.max(0, y - start) * el.dataset.rotate).toFixed(2));
+  }
   for (const el of progs) {
     const r = el.getBoundingClientRect(), mode = el.dataset.progress;
     const p = mode === 'stick' ? -r.top / (r.height - vh)
