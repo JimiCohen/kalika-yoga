@@ -196,7 +196,7 @@ section { position: relative; }
 .site-footer.light .impact { background: var(--sage); }
 .giveback { display: flex; align-items: center; gap: 1.2rem; margin-top: 2rem; padding: 1.1rem 1.6rem; background: var(--parchment); color: var(--teal); border-radius: 20px; font-size: 1rem; }
 .giveback img { width: 120px; flex: none; transform: translateY(-14%); }
-@media (max-width: 600px) { .impact, .giveback { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 600px) { .giveback { flex-direction: column; align-items: flex-start; } }
 
 /* testimonial */
 .testimonial { background: var(--teal); color: var(--parchment); text-align: center; }
@@ -220,3 +220,56 @@ section { position: relative; }
 .connect .choice label:has(input:checked) { background: var(--teal); color: var(--parchment); }
 .booking { max-width: 60rem; margin: 2rem auto 0; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgb(0 46 45 / .4); }
 .booking iframe { display: block; width: 100%; height: 720px; border: 0; }
+
+/* mobile: compact giving-back box in the footer (logo + badge on one line, short text under) */
+@media (max-width: 600px) {
+  .impact { flex-direction: row; align-items: center; gap: .5rem 1rem; margin-top: 2rem; padding: 1rem 1.2rem; border-radius: 16px; }
+  .impact > a:first-child img { width: 96px; }
+  .impact .climate { margin-left: auto; font-size: .78rem; gap: .35rem; }
+  .impact .climate img { width: 24px; }
+  .impact p { flex: 1 1 100%; order: 3; font-size: .85rem; line-height: 1.5; }
+}
+
+/* ---------- About page ---------- */
+.about-hero { min-height: 88svh; }
+.about-hero .hero-eyebrow { color: var(--gold); opacity: 0; animation: word 1.4s var(--ease) .1s forwards; }
+.about-hero p { font-size: 1.15rem; }
+.portrait { overflow: hidden; }
+.portrait .bg-yantra { position: absolute; width: 520px; aspect-ratio: 1; left: -180px; top: 8%; opacity: .08; background: var(--plum); -webkit-mask: url(/img/yantra.png) center / contain no-repeat; mask: url(/img/yantra.png) center / contain no-repeat; }
+.arch-glow { box-shadow: 0 0 0 10px var(--parchment), 0 0 0 11px var(--gold), 0 40px 80px -40px rgb(46 0 42 / .6); overflow: hidden; }
+.journey { background: var(--teal); color: var(--parchment); overflow: hidden; }
+.journey .bg { position: absolute; width: 900px; aspect-ratio: 1; left: 50%; top: 50%; margin: -450px 0 0 -450px; opacity: .07; }
+.journey .steps { margin-top: 2rem; gap: 4rem; }
+.journey .steps .n { font-size: .7rem; }
+.year-tag { display: block; font: italic 400 clamp(2.6rem, 6vw, 4rem)/1 var(--serif); color: var(--gold); opacity: .9; margin-bottom: .3rem; }
+.journey .steps h3 { color: var(--parchment); }
+/* the mantra: each word glows in as you scroll */
+.gift { background: var(--charcoal); color: var(--parchment); height: 220vh; }
+.gift .stick { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
+.gift .rings span { position: absolute; left: 50%; top: 50%; width: 30vmin; aspect-ratio: 1; border: 1px solid rgb(217 181 106 / .5); border-radius: 50%; translate: -50% -50%; animation: ring 6s linear infinite; animation-delay: calc(var(--i) * -1.5s); }
+.gift .copy { position: relative; padding: 0 16px; }
+.mantra-words { font: italic 400 clamp(2.6rem, 9vw, 7rem)/1.15 var(--serif); }
+.mantra-words span { display: inline-block; color: var(--gold); opacity: clamp(.12, calc(var(--pr, 0) * 5.5 - var(--i) - .3), 1); filter: blur(calc(clamp(0, calc(1 - (var(--pr, 0) * 5.5 - var(--i) - .3)), 1) * 6px)); transform: translateY(calc(clamp(0, calc(1 - (var(--pr, 0) * 5.5 - var(--i) - .3)), 1) * 20px)); text-shadow: 0 0 40px rgb(217 181 106 / .45); }
+/* woven lineages orbit */
+.woven { background: var(--sage); overflow: hidden; }
+.orbit-wrap { position: relative; width: min(500px, 100%); aspect-ratio: 1; margin-inline: auto; container-type: size; }
+.orbit-wrap::before { content: ""; position: absolute; inset: 12%; border: 1px dashed rgb(46 0 42 / .35); border-radius: 50%; }
+.lotus-core { position: absolute; inset: 34%; background: var(--plum); animation: float 6s ease-in-out infinite; }
+.orbit { position: absolute; inset: 0; }
+.orbit span { position: absolute; left: 50%; top: 50%; width: 8.5rem; margin: -1.6rem 0 0 -4.25rem; min-height: 3.2rem; display: grid; place-items: center; text-align: center; padding: .4rem .7rem; font: 500 .72rem/1.25 var(--sans); letter-spacing: .12em; text-transform: uppercase; background: var(--parchment); color: var(--plum); border: 1px solid var(--gold); border-radius: 999px; transition: background .4s, color .4s; }
+.orbit span { transform: rotate(var(--a)) translateY(-38cqh) rotate(calc(-1 * var(--a))) rotate(calc(var(--r, 0) * -1deg)); }
+.orbit span:hover { background: var(--plum); color: var(--parchment); }
+@media (max-width: 760px) { .woven .split > div:last-child { order: -1; } .orbit span { width: 7rem; margin-left: -3.5rem; font-size: .62rem; letter-spacing: .08em; } }
+/* artist: mandala blooms as the section enters */
+.artist { background: var(--plum); color: var(--parchment); text-align: center; overflow: hidden; min-height: 80svh; display: grid; place-items: center; }
+.artist .wrap { position: relative; max-width: 40rem; }
+.artist h2 { color: var(--gold); }
+.artist .mandala { position: absolute; left: 50%; top: 50%; width: min(120vmin, 900px); aspect-ratio: 1; translate: -50% -50%; opacity: calc(.06 + var(--pr, 0) * .16); transform: scale(calc(.5 + var(--pr, 0) * .6)) rotate(calc(var(--pr, 0) * 120deg)); }
+.btn.ghost { background: transparent; color: var(--teal); }
+.btn.ghost:hover { background: var(--teal); color: var(--parchment); }
+.cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .gift { height: auto; } .gift .stick { position: relative; }
+  .mantra-words span { opacity: 1; filter: none; transform: none; }
+  .about-hero .hero-eyebrow { opacity: 1; }
+}

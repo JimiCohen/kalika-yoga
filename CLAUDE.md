@@ -14,7 +14,8 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - Blog editor locally: `npm run cms` in a second terminal, then open http://localhost:8080/admin/
 
 ## Layout
-- `src/index.njk`: home page (hero, mantra, Sadhana programs with Stripe links, About, testimonial, Reflections, Connect)
+- `src/index.njk`: home page (hero, mantra, Sadhana programs with Stripe links, testimonial, Reflections, Connect)
+- `src/about.njk`: About Satya page at /about/ (hero, portrait, scroll-drawn journey timeline, mantra words lighting up on scroll, lineages orbit, Mandala Light Codes)
 - `src/_includes/base.njk`: head (SEO meta, JSON-LD), header, footer (Treegens 8% + Stripe Climate 1.5% giving-back block)
 - `src/_includes/post.njk`: blog post layout
 - `src/reflections/posts/*.md`: blog posts (front matter: title, seoTitle, date, author, description, image, imageAlt, keywords)
