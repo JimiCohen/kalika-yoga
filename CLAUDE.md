@@ -24,7 +24,7 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - `src/reflections/posts/*.md`: blog posts (front matter: title, seoTitle, date, author, description, image, imageAlt, keywords)
 - `src/styles.css`, `src/main.js`: all styling and scroll/parallax effects (vanilla JS, respects prefers-reduced-motion)
 - `src/admin/`: Decap CMS (GitHub backend, login via Netlify OAuth provider)
-- `src/_data/seo.json`: tab/Google title, Google description and keywords for Home, Services, About and Connect (pages pick theirs via `seoPage` in front matter); the owner edits it at /admin, Settings > Page SEO. Change SEO there, not in the page files.
+- `src/_data/seo.json`: tab/Google title, Google description and keywords for every main page (pages pick theirs via `seoPage` in front matter); the owner edits it at /admin, Settings > Page SEO. Change SEO there, not in the page files.
 - `src/sitemap.njk`, `src/robots.njk`, `src/llms.njk`: SEO / AI-search files
 
 ## Rules

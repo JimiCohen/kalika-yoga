@@ -66,5 +66,25 @@
       "Vedic mantra teacher online",
       "Kalika Yoga"
     ]
+  },
+  "reflections": {
+    "title": "Mantra and Yoga Wisdom | Reflections | Kalika Yoga",
+    "description": "Reflections on Vedic Sanskrit mantra, sadhana, pranayama and devotional yoga from Satya of Kalika Yoga.",
+    "keywords": []
+  },
+  "enrollment": {
+    "title": "Enrollment Form | Kalika Yoga",
+    "description": "Thank you for choosing your Mantra Sadhana. Tell Satya a little about yourself so she can prepare your practice.",
+    "keywords": []
+  },
+  "thanks": {
+    "title": "Thank You | Kalika Yoga",
+    "description": "Your enrollment form has been received.",
+    "keywords": []
+  },
+  "privacy": {
+    "title": "Privacy Policy | Kalika Yoga",
+    "description": "How Kalika Yoga collects, uses and protects your personal information.",
+    "keywords": []
   }
 }

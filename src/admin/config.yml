@@ -40,9 +40,9 @@ collections:
           - { label: "Booking link (e.g. https://cal.com/satya/first-class)", name: bookingUrl, widget: string, required: false, hint: "Shown on the page people see after the enrollment form, so they can book their first class. Leave empty to hide it." }
 
       - name: seo
-        label: Page SEO (Home, Services, About, Connect)
+        label: Page SEO (every main page)
         file: src/_data/seo.json
-        description: "What Google and the browser tab show for the main pages. Kalika Yoga gets its ™ automatically: no need to type it. Blog posts have their own SEO boxes inside each post."
+        description: "What Google and the browser tab show for the main pages. Kalika Yoga gets its ™ automatically: no need to type it. Blog posts have their own SEO boxes inside each post (Reflections (Blog) > the post). The Enrollment Form and Thank You pages are kept out of Google on purpose, so their title and description only show in the browser tab and when a link is shared."
         fields:
           - label: "Home page"
             name: home
@@ -67,6 +67,34 @@ collections:
               - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
           - label: "Connect / Free Consultation page"
             name: consultation
+            widget: object
+            fields:
+              - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
+              - { label: "Google description", name: description, widget: text, hint: "The grey text under the title in Google. Best 120 to 160 characters." }
+              - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
+          - label: "Reflections (blog list) page"
+            name: reflections
+            widget: object
+            fields:
+              - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
+              - { label: "Google description", name: description, widget: text, hint: "The grey text under the title in Google. Best 120 to 160 characters." }
+              - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
+          - label: "Enrollment Form page"
+            name: enrollment
+            widget: object
+            fields:
+              - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
+              - { label: "Google description", name: description, widget: text, hint: "The grey text under the title in Google. Best 120 to 160 characters." }
+              - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
+          - label: "Enrollment Thank You page"
+            name: thanks
+            widget: object
+            fields:
+              - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
+              - { label: "Google description", name: description, widget: text, hint: "The grey text under the title in Google. Best 120 to 160 characters." }
+              - { label: "Keywords", name: keywords, widget: list, required: false, hint: "Separate with commas, e.g. mantra meditation, online yoga" }
+          - label: "Privacy Policy page"
+            name: privacy
             widget: object
             fields:
               - { label: "Page title (browser tab and Google)", name: title, widget: string, hint: "Best under 60 characters." }
