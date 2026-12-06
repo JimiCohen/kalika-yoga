@@ -56,18 +56,27 @@
     },
     {
       "@type": "Person", "@id": site + "/#satya", "name": "Satya Mataji Padma", "jobTitle": "Mantra and yoga teacher, shamanic sound healer",
-      "image": site + "/img/satya-agni.webp", "worksFor": { "@id": site + "/#org" },
-      "knowsAbout": ["Vedic Sanskrit mantra", "Mantra meditation", "Japa", "Pranayama", "Hatha Yoga", "Jnana Yoga", "Kundalini", "Bhakti yoga", "Sound healing"]
+      "url": site + "/about/", "image": site + "/img/satya-agni.webp", "worksFor": { "@id": site + "/#org" },
+      "description": "Satya is a mystic, yoga teacher and shamanic sound healer devoted to helping others heal, awaken their spiritual potential and live a heart centered life. Her mantra journey began in 2009; in 2015 she began more than eight years of formal study in ancient Vedic Sanskrit mantra.",
+      "knowsAbout": ["Vedic Sanskrit mantra", "Mantra meditation", "Japa", "Pranayama", "Hatha Yoga", "Jnana Yoga", "Kundalini", "Bhakti yoga", "Sound healing", "Shamanic healing", "Kali Ma"]
     },
     { "@type": "WebSite", "@id": site + "/#website", "url": site + "/", "name": "Kalika Yoga", "description": "Online Vedic Sanskrit mantra meditation and Yoga Sadhana with Satya Mataji Padma.", "publisher": { "@id": site + "/#org" }, "inLanguage": "en" },
     {
-      "@type": "WebPage", "@id": pageUrl + "#webpage", "url": pageUrl, "name": seoTitle or title, "description": description,
-      "isPartOf": { "@id": site + "/#website" }, "about": { "@id": site + "/#org" },
+      "@type": pageType or "WebPage", "@id": pageUrl + "#webpage", "url": pageUrl, "name": seoTitle or title, "description": description,
+      "isPartOf": { "@id": site + "/#website" }, "about": { "@id": site + (pageAbout or "/#org") },
+      "mainEntity": ({ "@id": site + pageAbout } if pageAbout else noValue),
+      "breadcrumb": ({ "@id": pageUrl + "#breadcrumb" } if crumb else noValue),
       "primaryImageOfPage": { "@type": "ImageObject", "url": img }, "inLanguage": "en"
     }
   ]
 } | dump | safe }}
 </script>
+{% if crumb %}<script type="application/ld+json">
+{{ { "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": pageUrl + "#breadcrumb", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": site + "/" },
+  { "@type": "ListItem", "position": 2, "name": crumb, "item": pageUrl }
+] } | dump | safe }}
+</script>{% endif %}
 {% if author %}<script type="application/ld+json">
 {{ {
   "@context": "https://schema.org", "@type": "BlogPosting", "@id": pageUrl + "#article", "url": pageUrl,
