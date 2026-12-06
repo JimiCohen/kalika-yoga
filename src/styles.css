@@ -277,3 +277,14 @@ section { position: relative; }
 .steps > div + div::before { height: 2rem; }
 .paths { padding-bottom: clamp(60px, 7vw, 90px); }
 .paths + .testimonial { padding-top: clamp(40px, 5vw, 70px); }
+
+/* mobile menu: Free Consultation link (desktop shows the button instead) */
+.nav .menu-cta { display: none; }
+@media (max-width: 860px) {
+  .nav .menu-cta { display: block; padding-top: 1.2rem; }
+  .nav .menu-cta a { display: block; text-align: center; padding: 1rem; border: 0; border-radius: 999px; background: var(--teal); color: var(--parchment); font-size: .85rem; letter-spacing: .2em; }
+  .nav .menu-cta a::after { display: none; }
+}
+/* decorative background art never blocks taps or clicks */
+.glyph[aria-hidden="true"], .bg-yantra, .lotus-bg, .glow, .particles, .scroll-cue, .rings { pointer-events: none; }
+.connect .wrap, .portrait .wrap { position: relative; z-index: 1; }
