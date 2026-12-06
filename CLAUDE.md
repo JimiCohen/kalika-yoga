@@ -2,6 +2,13 @@
 
 Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Pushing to `main` deploys automatically.
 
+## Hosting and accounts (owner's own)
+- Code: GitHub `kalikayoga369/kalika-yoga` (originally forked from JimiCohen/kalika-yoga; the owner's repo is now the source of truth).
+- Hosting: Netlify site `kalika-yoga-d5u1` on the owner's Netlify team, with `kalika.yoga` as primary domain and `www.kalika.yoga` redirecting to it. HTTPS is automatic. The site must stay **public** (Netlify visibility setting).
+- Domain: registered at Porkbun in the owner's account; its DNS already points to Netlify, so leave Porkbun alone unless Netlify asks for changes.
+- Forms: Netlify Forms (enrollment form), with email notifications to Hello@kalika.yoga.
+- Blog editor (`/admin`): Decap CMS saving to `kalikayoga369/kalika-yoga`; login uses Netlify's GitHub OAuth provider.
+
 ## Run locally
 - `npm install`, then `npm start` (http://localhost:8080)
 - Blog editor locally: `npm run cms` in a second terminal, then open http://localhost:8080/admin/
