@@ -289,3 +289,24 @@ section { position: relative; }
 .glyph[aria-hidden="true"], .bg-yantra, .lotus-bg, .glow, .particles, .scroll-cue, .rings { pointer-events: none; }
 .connect .wrap, .portrait .wrap { position: relative; z-index: 1; }
 .mantra-inline { font: italic 500 1.25em/1 var(--serif); color: var(--gold); white-space: nowrap; }
+
+
+/* About hero (computer): the whole yantra fits inside the visible plum area and stays centred while it turns.
+   The hero height and the name's position are unchanged. */
+@media (min-width: 761px) {
+  .about-hero { --s: min(calc(100svh - 114px), 1100px); min-height: 100svh; }
+  .about-hero .yantra { width: var(--s); margin-top: 74px; }
+  /* name sits just below the yantra's centre, as before */
+  .about-hero .particles { position: absolute; inset: 0; }
+  .about-hero .hero-inner { padding: calc(74px + var(--s) * .088) 16px 0; }
+}
+/* About text: wider column, slightly smaller photo, no lone last words */
+.about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.about-photo { max-width: 30rem; margin-inline: auto; width: 100%; }
+.about-story { max-width: 42rem; }
+.about-story p { text-wrap: balance; }
+/* About closing section on phones: the whole lotus stays on screen while it turns */
+@media (max-width: 760px) {
+  .about-cta { min-height: 100vw; display: grid; align-items: center; }
+  .about-cta .lotus-bg { width: 84vw; height: 84vw; left: 8vw; top: calc(50% - 42vw); bottom: auto; }
+}
