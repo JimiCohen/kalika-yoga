@@ -231,23 +231,43 @@ section { position: relative; }
 }
 
 /* ---------- About page ---------- */
-.about-hero { min-height: 88svh; background: radial-gradient(ellipse at 50% 45%, #4a0a43 0%, var(--plum) 55%, #1a0018 120%); }
+.about-hero { min-height: 78svh; background: radial-gradient(ellipse at 50% 45%, #4a0a43 0%, var(--plum) 55%, #1a0018 120%); }
 .about-hero .yantra { opacity: .34; background: linear-gradient(135deg, #f3dfa8, #c98bb8 45%, #7d1d5f); }
 .about-hero .glow { background: radial-gradient(circle, rgb(201 139 184 / .35), transparent 65%); }
-.about-hero .hero-eyebrow { color: var(--gold); opacity: 0; animation: word 1.4s var(--ease) .1s forwards; }
 .portrait { overflow: hidden; }
 .portrait .bg-yantra { position: absolute; width: 520px; aspect-ratio: 1; left: -180px; top: 8%; opacity: .08; background: var(--plum); -webkit-mask: url(/img/yantra.png) center / contain no-repeat; mask: url(/img/yantra.png) center / contain no-repeat; }
 .arch-glow { box-shadow: 0 0 0 10px var(--parchment), 0 0 0 11px var(--gold), 0 40px 80px -40px rgb(46 0 42 / .6); overflow: hidden; }
-.journey { background: var(--teal); color: var(--parchment); overflow: hidden; }
-.journey .bg { position: absolute; width: 900px; aspect-ratio: 1; left: 50%; top: 50%; margin: -450px 0 0 -450px; opacity: .07; }
-.journey .steps { margin-top: 2rem; gap: 4rem; }
-.journey .steps .n { font-size: .7rem; }
-.journey .steps h3 { color: var(--parchment); }
-.journey .mantra-line { color: var(--gold); margin: 1rem 0 0; }
-.year-tag { display: block; font: italic 400 clamp(2.6rem, 6vw, 4rem)/1 var(--serif); color: var(--gold); opacity: .9; margin-bottom: .3rem; }
 .btn.ghost { background: transparent; color: var(--teal); }
 .btn.ghost:hover { background: var(--teal); color: var(--parchment); }
 .cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.2rem; }
 @media (prefers-reduced-motion: reduce) {
-  .about-hero .hero-eyebrow { opacity: 1; }
 }
+
+/* About: photo left, story right, centred; photo centred on the text */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.about-photo .caption { text-align: center; }
+.about-story { text-align: center; font-size: 1rem; line-height: 1.7; max-width: 34rem; margin-inline: auto; }
+.about-story h1.eyebrow { font: 500 .85rem/1 var(--sans); letter-spacing: .3em; margin-bottom: 1.6rem; }
+.about-story p + p { margin-top: .8rem; }
+.about-story .sep { display: block; color: var(--gold); font-size: .9rem; margin: 1.6rem 0; }
+.about-story .year-tag { display: block; font: italic 400 2.2rem/1 var(--serif); color: var(--gold); margin-bottom: .5rem; }
+.about-story .mantra-line { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 1rem 0 0; color: var(--plum); }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* Sadhana + How to Enroll: everything centred (home and Services pages) */
+.paths .wrap > .eyebrow, .paths .wrap > h2 { text-align: center; }
+.paths .wrap > p:not(.giveback) { text-align: center; margin-inline: auto; }
+.card ul { text-align: center; padding: 1.6rem 0 2rem; list-style-position: inside; }
+.giveback { justify-content: center; text-align: center; }
+@media (max-width: 600px) { .giveback { align-items: center; } }
+.steps { padding-left: 0; margin-inline: auto; text-align: center; justify-items: center; gap: 0; }
+.steps svg { display: none; }
+.steps > .eyebrow { margin-bottom: 2rem !important; }
+.steps > div { display: flex; flex-direction: column; align-items: center; max-width: 34rem; }
+.steps > div + div::before { content: ""; display: block; width: 2px; height: 3rem; margin: .6rem 0; background: var(--gold); transform: scaleY(0); transform-origin: top; transition: transform 1s var(--ease) .2s; }
+.steps > div.in::before { transform: scaleY(1); }
+.steps .n { position: static; margin-bottom: .8rem; }
+
+/* Free consultation page: simple */
+.consult-page .connect { padding-top: clamp(130px, 14vw, 170px); }
+.hero h1 + .btn { margin-top: 2.6rem; }

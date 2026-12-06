@@ -17,7 +17,8 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - `src/index.njk`: home page (hero, mantra, Sadhana programs, testimonial, Reflections, Connect)
 - `src/services.njk`: Services page at /services/ (hero like the home page, then the same Sadhana and Connect sections)
 - `src/_includes/sadhana.njk`, `src/_includes/connect.njk`: Sadhana programs (Stripe links) and Connect form, shared by the home and Services pages: edit them once, both pages update
-- `src/about.njk`: About Satya page at /about/ (plum hero with one turning Kali yantra, portrait, scroll-drawn journey timeline, CTA to /services/)
+- `src/about.njk`: About Satya page at /about/ (plum hero: one turning Kali yantra, no text; photo left, story right, all centred; CTA to /services/ and /consultation/)
+- `src/consultation.njk`: Free Consultation page at /consultation/ (the Connect form; every Free Consultation button links here; the form also stays on the home page)
 - `src/_includes/base.njk`: head (SEO meta, JSON-LD), header, footer (Treegens 8% + Stripe Climate 1.5% giving-back block)
 - `src/_includes/post.njk`: blog post layout
 - `src/reflections/posts/*.md`: blog posts (front matter: title, seoTitle, date, author, description, image, imageAlt, keywords)
@@ -29,3 +30,4 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - Every "Kalika Yoga" on HTML pages automatically gets ™ (transform in `eleventy.config.js`); don't add it by hand.
 - Brand colors: teal #002E2D, charcoal #1C1D20, plum #2E002A, sage #C5D0AE, parchment #FFF7DE, gold #D9B56A. Fonts: Cormorant Garamond + Jost.
 - Keep the giving-back statement (8% Treegens, 1.5% carbon removal via Stripe Climate) in the footer and the Sadhana section.
+- Never reword the owner's text, and don't add new headings or labels without asking. The offerings are "Sadhanas", never "programs".
