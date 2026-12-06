@@ -288,3 +288,4 @@ section { position: relative; }
 /* decorative background art never blocks taps or clicks */
 .glyph[aria-hidden="true"], .bg-yantra, .lotus-bg, .glow, .particles, .scroll-cue, .rings { pointer-events: none; }
 .connect .wrap, .portrait .wrap { position: relative; z-index: 1; }
+.mantra-inline { font: italic 500 1.25em/1 var(--serif); color: var(--gold); white-space: nowrap; }
