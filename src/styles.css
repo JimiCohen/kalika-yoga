@@ -330,7 +330,7 @@ section { position: relative; }
 /* About, computers only: the turning lotus centred behind Begin Your Journey, with less space above it
    (the lotus stays inside its own section, so it never sits behind the story text) */
 @media (min-width: 761px) {
-  .portrait { padding-bottom: 3rem; }
-  .about-cta { --l: 540px; min-height: calc(var(--l) + 40px); padding: 0; display: grid; align-items: center; }
+  .portrait { padding-bottom: 1rem; }
+  .about-cta { --l: 520px; min-height: var(--l); padding: 0; display: grid; align-items: center; }
   .about-cta .lotus-bg { width: var(--l); height: var(--l); left: calc(50% - var(--l) / 2); top: calc(50% - var(--l) / 2); bottom: auto; }
 }
