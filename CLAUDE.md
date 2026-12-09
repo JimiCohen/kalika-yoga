@@ -24,6 +24,7 @@ Static site built with Eleventy 3 (Nunjucks + Markdown), hosted on Netlify. Push
 - `src/reflections/posts/*.md`: blog posts (front matter: title, seoTitle, date, author, description, image, imageAlt, keywords)
 - `src/styles.css`, `src/main.js`: all styling and scroll/parallax effects (vanilla JS, respects prefers-reduced-motion)
 - `src/admin/`: Decap CMS (GitHub backend, login via Netlify OAuth provider)
+- `src/_data/site.json`: two links the owner sets at /admin, Settings > Scheduling. `bookingUrl` is her treely.si booking page (must be a `https://treely.si/meeting/...` address: those can be embedded); it shows the booking calendar on the page after the enrollment form, through treely.si's `embed.js`. `donateUrl` is the Stripe payment link for mangrove donations ($0.10 each); it shows the Donate Trees links and the "add more mangroves" sentence in the note buyers see when they press Book Now (`<dialog id="give">` in `sadhana.njk`, opened by `main.js`). Both are hidden while empty.
 - `src/_data/seo.json`: tab/Google title, Google description and keywords for every main page (pages pick theirs via `seoPage` in front matter); the owner edits it at /admin, Settings > Page SEO. Change SEO there, not in the page files.
 - `src/sitemap.njk`, `src/robots.njk`, `src/llms.njk`: SEO / AI-search files
 - `ai-seo/llms.md`: the words of /llms.txt (AI search summary). The owner edits it on GitHub (how-to in `ai-seo/README.md`); `src/llms.njk` only adds the blog post list. Edit AI-search text there, not in `src/llms.njk`.
